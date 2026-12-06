@@ -1,0 +1,85 @@
+#include <iostream>
+#include <string>
+using namespace std;
+class InsufficientFundsException {
+private:
+    double balance, amount;
+public:
+    InsufficientFundsException(double b, double a) {
+        balance = b;
+        amount = a;
+    }
+    void showMessage() {
+        cout << "Insufficient funds! Balance: " << balance
+             << ", Requested: " << amount
+             << ", Short by: " << (amount - balance) << endl;
+    }
+};
+class InvalidAmountException {
+public:
+    void showMessage() {
+        cout << "Invalid amount! Withdrawal must be greater than 0." << endl;
+    }
+};
+class BankAccount {
+private:
+    string holder;
+    double balance;
+public:
+    BankAccount(string h, double b) {
+        holder = h;
+        balance = b;
+    }
+    void withdraw(double amount) {
+        if (amount <= 0)
+            throw InvalidAmountException();
+        if (amount > balance)
+            throw InsufficientFundsException(balance, amount);
+        balance -= amount;
+        cout << "Withdrawn: " << amount << " | New balance: " << balance << endl;
+    }
+    void display() {
+        cout << "Account holder: " << holder << ", Balance: " << balance << endl;
+    }
+};
+int main() {
+    BankAccount acc("Himanshu Singh", 5000);
+    acc.display();
+
+    cout << endl << "Withdraw 2000:" << endl;
+    try {
+        acc.withdraw(2000);
+    }
+    catch (InsufficientFundsException &e) {
+        e.showMessage();
+    }
+    catch (InvalidAmountException &e) {
+        e.showMessage();
+    }
+
+    cout << endl << "Withdraw 10000:" << endl;
+    try {
+        acc.withdraw(10000);
+    }
+    catch (InsufficientFundsException &e) {
+        e.showMessage();
+    }
+    catch (InvalidAmountException &e) {
+        e.showMessage();
+    }
+
+    cout << endl << "Withdraw -500:" << endl;
+    try {
+        acc.withdraw(-500);
+    }
+    catch (InsufficientFundsException &e) {
+        e.showMessage();
+    }
+    catch (InvalidAmountException &e) {
+        e.showMessage();
+    }
+
+    cout << endl;
+    acc.display();
+    return 0;
+}
