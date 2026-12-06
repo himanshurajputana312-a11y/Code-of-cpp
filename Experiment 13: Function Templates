@@ -1,0 +1,41 @@
+#include <iostream>
+using namespace std;
+
+template <typename T>
+T findMax(T a, T b) {
+    return (a > b) ? a : b;
+}
+template <typename T>
+T findMin(T a, T b) {
+    return (a < b) ? a : b;
+}
+template <typename T>
+void swapValues(T &a, T &b) {
+    T temp = a;
+    a = b;
+    b = temp;
+}
+template <typename T>
+T arrayMax(T arr[], int size) {
+    T maxVal = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] > maxVal)
+            maxVal = arr[i];
+    }
+    return maxVal;
+}
+int main() {
+    int a = 15, b = 8;
+    cout << "Max = " << findMax(a, b) << ", Min = " << findMin(a, b) << endl;
+    swapValues(a, b);
+    cout << "After swap: a = " << a << ", b = " << b << endl;
+    float f1 = 4.5f, f2 = 7.2f;
+    cout << "Max = " << findMax(f1, f2) << ", Min = " << findMin(f1, f2) << endl;
+    swapValues(f1, f2);
+    cout << "After swap: f1 = " << f1 << ", f2 = " << f2 << endl;
+    int nums[] = {12, 45, 7, 89, 23};
+    double vals[] = {2.5, 9.1, 4.4};
+    cout << "Array max (int)    : " << arrayMax(nums, 5) << endl;
+    cout << "Array max (double) : " << arrayMax(vals, 3) << endl;
+    return 0;
+}
