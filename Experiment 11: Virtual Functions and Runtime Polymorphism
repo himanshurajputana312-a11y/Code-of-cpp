@@ -1,0 +1,95 @@
+#include <iostream>
+using namespace std;
+class Shape{
+protected:
+    string name;
+public:
+    Shape(string n){
+        name = n;
+    }
+    virtual void draw() {
+        cout << "Drawing a generic shape" << endl;
+    }
+    virtual double area() = 0;
+    virtual ~Shape() {
+        cout << "Shape destructor: " << name << endl;
+    }
+    void showName() {
+        cout << "Shape: " << name << endl;
+    }
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+public:
+    Circle(double r) : Shape("Circle"){
+        radius = r;
+    }
+    void draw() override{
+        cout << "Drawing a Circle" <<endl;
+    }
+    double area() override {
+        return M_PI * radius * radius;
+    }
+    ~Circle(){
+        cout << "Circle destructor" <<endl;
+    }
+};
+
+class Rectangle : public Shape {
+private:
+    double length, breadth;
+public:
+    Rectangle(double l, double b) : Shape("Rectangle") {
+        length = l;
+        breadth = b;
+    }
+    void draw() override{
+        cout << "Drawing a Rectangle" << endl;
+    }
+    double area() override{
+        return length * breadth;
+    }
+    ~Rectangle(){
+        cout << "Rectangle destructor" << endl;
+    }
+};
+
+class Triangle : public Shape{
+private:
+    double base, height;
+public:
+    Triangle(double b, double h) : Shape("Triangle"){
+        base = b;
+        height = h;
+    }
+    void draw() override{
+        cout << "Drawing a Triangle" << endl;
+    }
+    double area() override {
+        return 0.5 * base * height;
+    }
+    ~Triangle(){
+        cout << "Triangle destructor" << endl;
+    }
+};
+
+int main(){
+    Shape *shapes[3];
+    shapes[0] = new Circle(7);
+    shapes[1] = new Rectangle(5, 4);
+    shapes[2] = new Triangle(6, 3);
+
+    cout << "--- Runtime Polymorphism ---" << endl;
+    for (int i = 0; i < 3; i++) {
+        shapes[i]->showName();
+        shapes[i]->draw();         
+        cout << "Area: " << shapes[i]->area() << endl << endl;
+    }
+    cout << "--- Cleaning up ---" << endl;
+    for (int i = 0; i < 3; i++){
+        delete shapes[i];           
+    }
+    return 0;
+}
