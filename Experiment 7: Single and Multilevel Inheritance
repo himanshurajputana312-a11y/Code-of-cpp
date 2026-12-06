@@ -1,0 +1,50 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+protected:
+    string name;
+    int age;
+
+public:
+    void PersonDetails(string n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void displayPerson() {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+    }
+};
+
+class Student : public Person {
+private:
+    int rollNo;
+    string course;
+
+public:
+    void StudentDetails(string n, int a, int r, string c) {
+        name=n;
+        age=a;
+        rollNo = r;
+        course = c;
+    }
+
+    void displayStudent() {
+        displayPerson();
+        cout << "Roll No: " << rollNo << endl;
+        cout << "Course: " << course << endl;
+    }
+};
+
+int main() {
+    Student s;
+    s.StudentDetails("Aarav Sharma", 20, 101, "Computer Engineering");
+    
+    cout << "--- Student Details ---" << endl;
+    s.displayStudent();
+
+    return 0;
+}
