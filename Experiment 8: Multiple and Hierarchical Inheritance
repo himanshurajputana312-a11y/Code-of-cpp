@@ -1,0 +1,59 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class PersonalDetails {
+protected:
+    string name;
+    int age;
+public:
+    void PersonDetails(string n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void displayPersonalDetails() {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+    }
+};
+
+class SalaryDetails{
+protected:
+    int basicSalary;
+    int allowance;
+
+public:
+    void setSalaryDetails(int basic,int allow) {
+        basicSalary = basic;
+        allowance = allow;
+    }
+
+    double calculateTotalSalary() {
+        return basicSalary + allowance;
+    }
+};
+
+class Employee : public PersonalDetails, public SalaryDetails {
+private:
+    int empId;
+public:
+    void EmployeeData(int id,string n,int a,int basic,int allow) {
+        empId=id;
+        PersonDetails(n, a);
+        setSalaryDetails(basic,allow);
+    }
+    void displayEmployeeReport() {
+        cout << "--- Employee Report ---" << endl;
+        cout << "Employee ID: " << empId << endl;
+        displayPersonalDetails();
+        cout << "Total Salary: $" << calculateTotalSalary() << endl;
+    }
+};
+
+int main() {
+    Employee emp;
+    emp.EmployeeData(101, "Aarav Sharma", 28, 50000.0, 8500.0);
+    emp.displayEmployeeReport();
+    return 0;
+}
