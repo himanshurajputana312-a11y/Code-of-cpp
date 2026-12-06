@@ -1,0 +1,43 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student{
+private:
+    string name;
+    int rollNo;
+public:
+    void setData(string n, int r){
+        name = n;
+        rollNo = r;
+    }
+    void display(){
+        cout << "Name   : " << name << endl;
+        cout << "Roll No: " << rollNo << endl;
+    }
+};
+
+int main(){
+    Student s1;
+    Student *ptr = &s1;
+
+    ptr->setData("Himanshu Singh", 101);
+    cout << "--- Using pointer to object ---" << endl;
+    ptr->display();
+
+    Student *p2 = new Student;
+    p2->setData("Rahul Kumar", 102);
+    cout << "--- Dynamic object ---" << endl;
+    p2->display();
+    delete p2;
+    
+    Student arr[2];
+    Student *p3 = arr;
+    p3->setData("Amit Sharma", 103);
+    (p3 + 1)->setData("Neha Verma", 104);
+    cout << "--- Array of objects ---" << endl;
+    for (int i = 0; i < 2; i++) {
+        (p3 + i)->display();
+    }
+    return 0;
+}
