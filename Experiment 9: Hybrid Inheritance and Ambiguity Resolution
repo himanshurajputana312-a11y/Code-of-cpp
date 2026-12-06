@@ -1,0 +1,65 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person{
+protected:
+    string name;
+    int age;
+public:
+    Person(){
+        cout << "Person constructor" << endl;
+    }
+    void setPerson(string n, int a) {
+        name = n;
+        age = a;
+    }
+    void displayPerson() {
+        cout << "Name: " << name << endl;
+        cout << "Age : " << age << endl;
+    }
+};
+class Student : virtual public Person{
+protected:
+    int rollNo;
+public:
+    Student() {
+        cout << "Student constructor" << endl;
+    }
+    void setStudent(int r){
+        rollNo = r;
+    }
+};
+class Employee : virtual public Person{
+protected:
+    double salary;
+public:
+    Employee() {
+        cout << "Employee constructor" << endl;
+    }
+    void setEmployee(double s) {
+        salary = s;
+    }
+};
+
+class Intern : public Student, public Employee{
+public:
+    Intern(){
+        cout << "Intern constructor" << endl;
+    }
+    void display(){
+        displayPerson();
+        cout << "Roll No: " << rollNo << endl;
+        cout << "Stipend: " << salary << endl;
+    }
+};
+
+int main(){
+    Intern i;
+    i.setPerson("Himanshu Singh", 18);
+    i.setStudent(101);
+    i.setEmployee(15000);
+    cout << "--- Intern Details ---" << endl;
+    i.display();
+    return 0;
+}
